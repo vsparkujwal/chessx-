@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChessX - Chess & Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>♟ ChessX</h1>
+    <span>Think. Learn. Play.</span>
+</header>
+
+<main class="container">
+
+    <section class="game">
+        <h2>Chess Arena</h2>
+
+        <div class="player">
+            <span>⚫ Player 2</span>
+            <span id="blackStatus">Waiting</span>
+        </div>
+
+        <div id="board"></div>
+
+        <div class="player">
+            <span>⚪ Player 1</span>
+            <span id="whiteStatus">Your turn</span>
+        </div>
+
+        <p id="status">White's turn</p>
+
+        <div class="controls">
+            <button onclick="undoMove()">↩ Undo</button>
+            <button onclick="restartGame()">🔄 Restart</button>
+        </div>
+    </section>
+
+    <section class="chat">
+        <div class="chat-header">
+            <h2>💬 Player Chat</h2>
+            <span>🟢 Demo Chat</span>
+        </div>
+
+        <div class="players">
+            <div>👤 Player 1 <small>Online</small></div>
+            <div>👤 Player 2 <small>Online</small></div>
+        </div>
+
+        <div id="messages">
+            <div class="message received">
+                Welcome to ChessX!
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type your message..."
+            >
+
+            <button onclick="sendMessage()">➤</button>
+        </div>
+    </section>
+
+</main>
+
+<script src="http://localhost:3001/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
